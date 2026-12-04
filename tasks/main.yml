@@ -11,8 +11,6 @@
   ansible.builtin.package:
     name: "{{ phpmyadmin_requirements }}"
     state: present
-  notify:
-    - Restart httpd
 
 - name: Modify selinux settings
   ansible.posix.seboolean:

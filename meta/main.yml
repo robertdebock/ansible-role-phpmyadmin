@@ -27,5 +27,4 @@ galaxy_info:
     - installer
     - package
 
-dependencies:
-  - role: robertdebock.httpd
+dependencies: []

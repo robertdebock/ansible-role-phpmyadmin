@@ -1,6 +1,9 @@
 ---
 # defaults file for phpmyadmin
 
+# This role places phpMyAdmin in the document root of a web server (for example the robertdebock.httpd role), it does not
+# install or restart a web server. Install a web server before this role and restart it yourself when needed.
+
 # The version of PHPMyAdmin to install
 phpmyadmin_version: "5.2.1"
 
