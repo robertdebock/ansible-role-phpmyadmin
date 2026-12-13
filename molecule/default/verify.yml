@@ -2,7 +2,7 @@
 - name: Verify
   hosts: all
   become: true
-  gather_facts: false
+  gather_facts: true
 
   tasks:
     - name: Check if phpmyadmin can be reached
@@ -13,7 +13,7 @@
 
     - name: Read the generated configuration
       ansible.builtin.slurp:
-        src: /var/www/html/phpmyadmin/config.inc.php
+        src: "{{ '/srv/www/htdocs' if ansible_facts['os_family'] == 'Suse' else '/var/www/html' }}/phpmyadmin/config.inc.php"
       register: phpmyadmin_config
 
     # Anything outside of the PHP tags is sent to the browser verbatim. Because

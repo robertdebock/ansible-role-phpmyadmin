@@ -3,17 +3,23 @@
 
 phpmyadmin_archive: "https://files.phpmyadmin.net/phpMyAdmin/{{ phpmyadmin_version }}/phpMyAdmin-{{ phpmyadmin_version }}-all-languages.tar.gz"
 
-phpmyadmin_httpd_directory: /var/www/html
+_phpmyadmin_httpd_directory:
+  default: /var/www/html
+  Suse: /srv/www/htdocs
+
+phpmyadmin_httpd_directory: "{{ _phpmyadmin_httpd_directory[ansible_facts['os_family']] | default(_phpmyadmin_httpd_directory['default']) }}"
 
 _phpmyadmin_httpd_user:
   default: apache
   Debian: www-data
+  Suse: wwwrun
 
 phpmyadmin_httpd_user: "{{ _phpmyadmin_httpd_user[ansible_facts['os_family']] | default(_phpmyadmin_httpd_user['default']) }}"
 
 _phpmyadmin_httpd_group:
   default: apache
   Debian: www-data
+  Suse: www
 
 phpmyadmin_httpd_group: "{{ _phpmyadmin_httpd_group[ansible_facts['os_family']] | default(_phpmyadmin_httpd_group['default']) }}"
 
@@ -39,5 +45,19 @@ _phpmyadmin_requirements:
     - php-mbstring
     - php-zip
     - php-xml
+  Suse:
+    - php8-mysql
+    - php8-mbstring
+    - php8-zip
+    - php8-dom
+    - php8-xmlreader
+    - php8-xmlwriter
+    - php8-openssl
+    - php8-ctype
+    - php8-curl
+    - php8-iconv
+    - php8-gd
+    - php8-sodium
+    - php8-zlib
 
 phpmyadmin_requirements: "{{ _phpmyadmin_requirements[ansible_facts['os_family'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_phpmyadmin_requirements[ansible_facts['os_family']] | default([])) }}"
